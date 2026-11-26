@@ -1,0 +1,16 @@
+<section class="page-container">
+  <p class="title-page">Serviços Concluidos</p>
+
+  <app-search-bar-component
+    (search)="textoPesquisar=$event"
+  ></app-search-bar-component>
+
+
+  <app-lista-ordem-servico-component [listaOS]="listaFiltrada()"></app-lista-ordem-servico-component>
+
+
+
+</section>
+
+
+

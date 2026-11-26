@@ -1,0 +1,25 @@
+<main class="page-container">
+
+
+
+  <form>
+
+    <p class="title-page">Login</p>
+
+    <mat-form-field>
+      <mat-label>Usuário</mat-label>
+      <input matInput [(ngModel)]="usuario" type="text" name="usuario">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Senha</mat-label>
+      <input matInput [(ngModel)]="senha" type="password" name="senha">
+    </mat-form-field>
+
+    <button type="button" (click)="login()">entrar</button>
+  </form>
+
+
+</main>
+
+<app-footer-component></app-footer-component>

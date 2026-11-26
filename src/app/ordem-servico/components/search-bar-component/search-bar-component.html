@@ -1,0 +1,8 @@
+<mat-label class="searchbar">
+  <input
+    [(ngModel)]="textoPesquisar"
+    (ngModelChange)="buscar()"
+
+    type="text" placeholder="pesquisar..." />
+  <button (click)="limpar()">limpar</button>
+</mat-label>

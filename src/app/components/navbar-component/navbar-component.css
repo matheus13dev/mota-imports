@@ -1,0 +1,42 @@
+
+
+menu{
+  width: 0;                    /* Começa fechada */
+  overflow: hidden;            /* Esconde o conteúdo enquanto encolhe */
+  transition: width 0.3s ease; /* Animação suave */
+  white-space: nowrap;         /* Evita que o texto quebre */
+  background-color: var(--primary-color);   /* Cor de fundo azul */
+  height: 100vh;               /* Ocupa a altura total da tela */
+  position: fixed;             /* Fixa o elemento na tela */
+  top: 0;                      /* Cola no topo */
+  left: 0;                     /* Cola na esquerda */
+  z-index: 1000;               /* Fica sempre por cima de tudo */
+}
+
+menu a{
+  color: white;
+}
+
+li{
+  padding: 10px;
+  border-left: 3px solid transparent;
+  transition: height 0.3s ease;
+}
+
+
+.isOpen{
+  width: 250px;
+}
+
+
+li.active{
+  background-color: #4d68bd;
+}
+
+nav ul{
+  padding: 50px 0;
+}
+
+nav ul li:hover{
+  border-left: 3px solid white;
+}

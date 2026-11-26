@@ -1,0 +1,19 @@
+
+@if(listaOS.length == 0){
+  <p>sem registros</p>
+}
+@for (item of  listaOS; track item.id) {
+  <mat-card>
+
+    <mat-card-header>
+      <mat-card-title>{{item!.dadosAparelho.marca}} {{item!.dadosAparelho.modelo}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{item!.dadosClientes.nome}}</p>
+      <p>{{item!.status}}</p>
+      <p>R${{item!.valor}}</p>
+
+      <button (click)="abrirDetalhes(item!.id)">detalhes</button>
+    </mat-card-content>
+  </mat-card>
+}

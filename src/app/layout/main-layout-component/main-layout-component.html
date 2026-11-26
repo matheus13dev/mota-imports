@@ -1,0 +1,30 @@
+
+
+
+
+
+
+<div class="application-container">
+
+  @if(isNavBar){
+    <div class="backdrop" (click)="isNavBar = false"></div>
+  }
+
+  <app-navbar-component [(isOpen)]="isNavBar"></app-navbar-component>
+
+
+
+
+
+
+  <div class="application-wrapper">
+
+    <app-header-component [(isNavBar)]="isNavBar"></app-header-component>
+
+    <main>
+      <router-outlet/>
+    </main>
+
+  </div>
+
+</div>

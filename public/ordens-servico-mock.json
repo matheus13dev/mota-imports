@@ -1,0 +1,205 @@
+[
+  {
+    "id": 1,
+    "codigoOS": "OS-2026-001",
+    "tipo": "MANUTENCAO",
+    "status": "EM_REPARO",
+    "dataEntrada": "2026-11-10T09:30:00",
+    "dataSaida": "",
+    "valor": 350.00,
+    "dadosAparelho": {
+      "marca": "Samsung",
+      "modelo": "Galaxy A54",
+      "cor": "Preto",
+      "senha": "1234"
+    },
+    "dadosClientes": {
+      "nome": "Carlos Alberto da Silva",
+      "cpf": "123.456.789-00",
+      "telefone": "(13) 98877-6655",
+      "endereco": "Rua das Flores, 142 - Praia Grande - SP"
+    },
+    "laudoCheck": {
+      "liga": true,
+      "carrega": true,
+      "acessorios": "Apenas o aparelho (sem carregador)",
+      "defeitoRelatado": "Tela trincada após queda, o touch não responde na parte inferior.",
+      "observacoesFisicas": "Arranhões leves na tampa traseira e bordas amassadas no canto superior direito.",
+      "parecerTecnico": "Necessária a substituição do módulo de frontal completo (display + touch)."
+    }
+  },
+  {
+    "id": 2,
+    "codigoOS": "OS-2026-002",
+    "tipo": "MANUTENCAO",
+    "status": "AGUARDANDO_PECA",
+    "dataEntrada": "2026-11-12T14:15:00",
+    "dataSaida": "",
+    "valor": 180.00,
+    "dadosAparelho": {
+      "marca": "Motorola",
+      "modelo": "Moto G54",
+      "cor": "Azul",
+      "senha": "1020"
+    },
+    "dadosClientes": {
+      "nome": "Mariana Souza Oliveira",
+      "cpf": "987.654.321-99",
+      "telefone": "(13) 99123-4433",
+      "endereco": "Av. Presidente Kennedy, 1500 - Praia Grande - SP"
+    },
+    "laudoCheck": {
+      "liga": false,
+      "carrega": false,
+      "acessorios": "Carregador original incluso",
+      "defeitoRelatado": "Celular desativou sozinho e não liga mais nem carrega.",
+      "observacoesFisicas": "Aparelho em excelente estado estético, sem marcas aparentes de mau uso.",
+      "parecerTecnico": "Constatado curto na linha VBUS e oxidação no conector de carga tipo-C."
+    }
+  },
+  {
+    "id": 3,
+    "codigoOS": "OS-2026-003",
+    "tipo": "MANUTENCAO",
+    "status": "EM_ANALISE",
+    "dataEntrada": "2026-11-14T11:00:00",
+    "dataSaida": "2026-11-15T10:00:00",
+    "valor": 120.00,
+    "dadosAparelho": {
+      "marca": "Xiaomi",
+      "modelo": "Poco X5",
+      "cor": "Verde",
+      "senha": "Sem senha"
+    },
+    "dadosClientes": {
+      "nome": "Lucas Gabriel Ferreira",
+      "cpf": "456.789.123-22",
+      "telefone": "(13) 98234-5566",
+      "endereco": "Rua São Paulo, 89 - Santos - SP"
+    },
+    "laudoCheck": {
+      "liga": true,
+      "carrega": true,
+      "acessorios": "Capa protetora",
+      "defeitoRelatado": "Travar constante, anúncios pop-up abrindo sozinhos na tela inicial.",
+      "observacoesFisicas": "Película de vidro trincada, mas tela intacta por baixo.",
+      "parecerTecnico": "Realizado backup dos arquivos solicitados, reset de fábrica (hard reset) e atualização do sistema operacional."
+    }
+  },
+  {
+    "id": 4,
+    "codigoOS": "OS-2026-004",
+    "tipo": "MANUTENCAO",
+    "status": "RETIRADO_SEM_REPARO",
+    "dataEntrada": "2026-11-05T10:00:00",
+    "dataSaida": "2026-11-06T16:30:00",
+    "valor": 0.00,
+    "dadosAparelho": {
+      "marca": "Apple",
+      "modelo": "iPhone 11",
+      "cor": "Branco",
+      "senha": "Sem senha"
+    },
+    "dadosClientes": {
+      "nome": "Fernanda Lima Mendes",
+      "cpf": "111.222.333-44",
+      "telefone": "(13) 99655-4433",
+      "endereco": "Rua Costa e Silva, 300 - Praia Grande - SP"
+    },
+    "laudoCheck": {
+      "liga": false,
+      "carrega": false,
+      "acessorios": "Apenas o aparelho",
+      "defeitoRelatado": "Caiu na água do mar e não liga mais.",
+      "observacoesFisicas": "Oxidação severa visível na gaveta do chip e vestígios de maresia.",
+      "parecerTecnico": "Placa principal totalmente comprometida por curto-circuito devido à água salgada. Custo de reparo inviável. Cliente optou por retirar sem conserto."
+    }
+  },
+  {
+    "id": 5,
+    "codigoOS": "OS-2026-005",
+    "tipo": "COMPRA",
+    "status": "RETIRADO_COM_REPARO",
+    "dataEntrada": "2026-11-08T13:20:00",
+    "dataSaida": "2026-11-08T17:45:00",
+    "valor": 220.00,
+    "dadosAparelho": {
+      "marca": "Samsung",
+      "modelo": "Galaxy S20 FE",
+      "cor": "Azul Marinho",
+      "senha": "4582"
+    },
+    "dadosClientes": {
+      "nome": "Roberto Carlos de Souza",
+      "cpf": "555.666.777-88",
+      "telefone": "(13) 98111-2233",
+      "endereco": "Av. dos Bandeirantes, 80 - Santos - SP"
+    },
+    "laudoCheck": {
+      "liga": true,
+      "carrega": true,
+      "acessorios": "Capa protetora anti-impacto",
+      "defeitoRelatado": "Bateria descarregando muito rápido e desligando sozinho abaixo de 30%.",
+      "observacoesFisicas": "Tampa traseira ligeiramente estufada pela pressão da bateria antiga.",
+      "parecerTecnico": "Substituição da bateria original concluída com sucesso. Testes de carga e autonomia realizados e aprovados."
+    }
+  },
+  {
+    "id": 6,
+    "codigoOS": "OS-2026-006",
+    "tipo": "MANUTENCAO",
+    "status": "RETIRADO_COM_REPARO",
+    "dataEntrada": "2026-11-10T15:00:00",
+    "dataSaida": "2026-11-11T11:30:00",
+    "valor": 290.00,
+    "dadosAparelho": {
+      "marca": "Motorola",
+      "modelo": "Moto G84",
+      "cor": "Vermelho",
+      "senha": "7890"
+    },
+    "dadosClientes": {
+      "nome": "Juliana Martins Ribeiro",
+      "cpf": "333.444.555-66",
+      "telefone": "(13) 98777-8899",
+      "endereco": "Rua Pernambuco, 412 - São Vicente - SP"
+    },
+    "laudoCheck": {
+      "liga": true,
+      "carrega": true,
+      "acessorios": "Nenhum",
+      "defeitoRelatado": "Lente da câmera traseira quebrada e fotos saindo embaçadas.",
+      "observacoesFisicas": "Vidro da lente estilhaçado, mas módulo interno da câmera sem danos profundos.",
+      "parecerTecnico": "Feita a troca do vidro/lente externa da câmera e limpeza do sensor óptico. Foco normalizado."
+    }
+  },
+  {
+    "id": 7,
+    "codigoOS": "OS-2026-007",
+    "tipo": "MANUTENCAO",
+    "status": "RETIRADO_SEM_REPARO",
+    "dataEntrada": "2026-11-12T09:15:00",
+    "dataSaida": "2026-11-12T10:30:00",
+    "valor": 0.00,
+    "dadosAparelho": {
+      "marca": "Xiaomi",
+      "modelo": "Redmi Note 12",
+      "cor": "Cinza",
+      "senha": "Não informada"
+    },
+    "dadosClientes": {
+      "nome": "Marcos Vinicius Antunes",
+      "cpf": "777.888.999-00",
+      "telefone": "(13) 99333-1122",
+      "endereco": "Av. Castelo Branco, 2200 - Praia Grande - SP"
+    },
+    "laudoCheck": {
+      "liga": true,
+      "carrega": true,
+      "acessorios": "Caixa original do aparelho",
+      "defeitoRelatado": "Bloqueio de conta Mi Account após redefinição de fábrica.",
+      "observacoesFisicas": "Aparelho sem marcas de uso, aspecto de novo.",
+      "parecerTecnico": "Cliente não apresentou nota fiscal de compra e não conseguiu recuperar a senha da conta vinculada. Por diretrizes de segurança da assistência, o serviço foi recusado e o aparelho devolvido."
+    }
+  }
+]

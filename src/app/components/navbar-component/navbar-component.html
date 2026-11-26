@@ -1,0 +1,13 @@
+
+  <menu [class.isOpen]="isOpen">
+    <nav class="navebar">
+      <ul>
+        <li routerLinkActive="active"><a routerLink="/acesso/novo-registro" (click)="isOpenChange.emit(false)">Novo Registro</a></li>
+        <li routerLinkActive="active"><a routerLink="/acesso/ordens-de-servico-pendentes" (click)="isOpenChange.emit(false)">Serviços Pendentes</a></li>
+        <li routerLinkActive="active"><a routerLink="/acesso/ordens-de-servico-concluidos" (click)="isOpenChange.emit(false)">Serviços Concluídos</a></li>
+        <li routerLinkActive="active"><a routerLink="/acesso/relatorios" (click)="isOpenChange.emit(false)">Relatorios</a></li>
+        <li><a (click)="sair()">Sair</a></li>
+      </ul>
+
+    </nav>
+  </menu>

@@ -1,0 +1,80 @@
+
+
+<section class="page-container">
+
+  <p class="title-page">Ordem de Serviço</p>
+
+
+  <div class="btns">
+    @if(!isStatus){
+      <button (click)="voltar()">voltar</button>
+      <button (click)="isStatus = !isStatus">atualizar status</button>
+      <button (click)="imprimir()">imprimir</button>
+    }
+
+    @if(isStatus){
+      <form>
+        <mat-form-field appearance="fill">
+          <mat-label>NOVO Status do Serviço</mat-label>
+          <mat-select [(ngModel)]="novoStatus" name="statusServico">
+            <mat-option value="AGUARDANDO_PECA">AGUARDANDO_PECA</mat-option>
+            <mat-option value="EM_ANALISE">EM_ANALISE</mat-option>
+            <mat-option value="EM_REPARO">EM_REPARO</mat-option>
+            <mat-option value="CONCLUIDO">CONCLUIDO</mat-option>
+            <mat-option value="RETIRADO_SEM_REPARO">RETIRADO_SEM_REPARO</mat-option>
+            <mat-option value="RETIRADO_COM_REPARO">RETIRADO_COM_REPARO</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+
+        <button type="button" (click)="alterarStatus()">atualizar</button>
+        <button (click)="isStatus = !isStatus">cancelar</button>
+      </form>
+
+    }
+
+
+  </div>
+
+
+  <mat-card>
+    <mat-card-title>{{ordemServico?.dadosAparelho?.marca}} - {{ordemServico?.dadosAparelho?.modelo}}</mat-card-title>
+    <p>tipo: {{ordemServico?.tipo}}</p>
+    <p>status: {{ordemServico?.status}}</p>
+    <p>data de entrada: {{ordemServico?.dataEntrada}}</p>
+    @if(ordemServico?.dataSaida){
+      <p>data de saída:{{ordemServico?.dataSaida}}</p>
+    }
+    <p>Valor: R${{ordemServico?.valor}}</p>
+  </mat-card>
+
+
+
+
+
+  <mat-card>
+    <mat-card-title>Dados do Cliente</mat-card-title>
+    <p>nome: {{ordemServico?.dadosClientes?.nome}}</p>
+    <p>cpf: {{ordemServico?.dadosClientes?.cpf}}</p>
+    <p>telefone: {{ordemServico?.dadosClientes?.telefone}}</p>
+    <p>endereço: {{ordemServico?.dadosClientes?.endereco}}</p>
+  </mat-card>
+
+
+
+
+  <mat-card>
+    <mat-card-title>Laudo</mat-card-title>
+    <p>Liga?: {{ordemServico?.laudoCheck?.liga}}</p>
+    <p>Carrega?: {{ordemServico?.laudoCheck?.carrega}}</p>
+    <p>Acessórios:<br>{{ordemServico?.laudoCheck?.acessorios}}</p>
+    <p>Defeito relatado:<br> {{ordemServico?.laudoCheck?.defeitoRelatado}}</p>
+    <p>Observações: <br>{{ordemServico?.laudoCheck?.observacoesFisicas}}</p>
+    <p>Parecer técnico: <br>{{ordemServico?.laudoCheck?.parecerTecnico}}</p>
+
+  </mat-card>
+
+
+
+
+</section>

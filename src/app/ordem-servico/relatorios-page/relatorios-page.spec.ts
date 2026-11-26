@@ -1,0 +1,21 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RelatoriosPage } from './relatorios-page';
+
+describe('RelatoriosPage', () => {
+  let component: RelatoriosPage;
+  let fixture: ComponentFixture<RelatoriosPage>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [RelatoriosPage],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(RelatoriosPage);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
