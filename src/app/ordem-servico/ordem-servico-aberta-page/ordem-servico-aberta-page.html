@@ -66,8 +66,8 @@
 
   <mat-card>
     <mat-card-title>Laudo</mat-card-title>
-    <p>Liga?: {{ordemServico?.laudoCheck?.liga}}</p>
-    <p>Carrega?: {{ordemServico?.laudoCheck?.carrega}}</p>
+    <p>Telefone Liga?: {{traduzirBoolean(ordemServico?.laudoCheck?.liga)}}</p>
+    <p>Telefone Carrega?: {{traduzirBoolean(ordemServico?.laudoCheck?.carrega)}}</p>
     <p>Acessórios:<br>{{ordemServico?.laudoCheck?.acessorios}}</p>
     <p>Defeito relatado:<br> {{ordemServico?.laudoCheck?.defeitoRelatado}}</p>
     <p>Observações: <br>{{ordemServico?.laudoCheck?.observacoesFisicas}}</p>

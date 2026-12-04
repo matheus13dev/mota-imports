@@ -78,4 +78,14 @@ export class OrdemServicoAbertaPage {
 
     window.print();
   }
+
+  traduzirBoolean(sentenca:boolean) {
+    if(sentenca){
+      return "Sim"
+    }
+    else {
+      return "Não"
+    }
+
+  }
 }

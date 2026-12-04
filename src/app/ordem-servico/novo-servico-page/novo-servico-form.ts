@@ -17,7 +17,6 @@ import {Router} from '@angular/router';
     MatInput,
     MatFormField,
     MatButton,
-    MatCheckbox,
     MatCard,
     MatCardHeader,
     MatCardTitle,
@@ -84,6 +83,10 @@ export class NovoServicoForm {
 
     if(this.telefoneCliente == "" || this.telefoneCliente == "Sem telefone"){
       this.telefoneCliente = "Sem telefone";
+    }
+
+    if(this.statusServico == null || this.statusServico == undefined || this.statusServico == ""){
+      this.statusServico = "EM_ANALISE";
     }
 
 
