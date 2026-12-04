@@ -79,7 +79,7 @@ export class OrdemServicoAbertaPage {
     window.print();
   }
 
-  traduzirBoolean(sentenca:boolean) {
+  traduzirBoolean(sentenca:boolean | undefined) {
     if(sentenca){
       return "Sim"
     }
@@ -87,5 +87,6 @@ export class OrdemServicoAbertaPage {
       return "Não"
     }
 
+    return "Sim"
   }
 }
