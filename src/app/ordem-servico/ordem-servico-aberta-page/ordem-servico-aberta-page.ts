@@ -1,6 +1,6 @@
 import {Component, inject, Input} from '@angular/core';
 import {OrdemDeServicoService, OrdemServico, StatusServico} from '../ordem-de-servico-service';
-import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {MatCard,MatCardTitle} from '@angular/material/card';
 import {MatFormField, MatLabel} from '@angular/material/input';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatOption} from '@angular/material/core';
@@ -26,6 +26,7 @@ export class OrdemServicoAbertaPage {
 
   private route: ActivatedRoute = inject(ActivatedRoute);
   private router: Router = inject(Router);
+  private origem:string = "/acesso";
   private service: OrdemDeServicoService = inject(OrdemDeServicoService);
 
   @Input() ordemServico?: OrdemServico;
@@ -33,6 +34,13 @@ export class OrdemServicoAbertaPage {
   protected isStatus: boolean = false;
 
 
+  constructor() {
+    const nav = this.router.getCurrentNavigation();
+    const stateOrigem = nav?.extras?.state?.['origem'] ?? history.state?.origem;
+    if (stateOrigem) {
+      this.origem = stateOrigem;
+    }
+  }
   ngOnInit() {
 
     const idParam = this.route.snapshot.paramMap.get('id');
@@ -63,7 +71,7 @@ export class OrdemServicoAbertaPage {
   }
 
   protected voltar() {
-    this.router.navigate(['/acesso']);
+    this.router.navigate([this.origem]);
   }
 
   protected imprimir() {

@@ -5,7 +5,7 @@ import {MatOption, MatSelect} from '@angular/material/select';
 import {MatButton} from '@angular/material/button';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {OrdemDeServicoService, OrdemServico} from '../ordem-de-servico-service';
+import {OrdemDeServicoService, OrdemServico, StatusServico, TipoServico} from '../ordem-de-servico-service';
 import {Router} from '@angular/router';
 
 @Component({
@@ -29,8 +29,8 @@ import {Router} from '@angular/router';
 })
 
 export class NovoServicoForm {
-  protected tipoServico: string = "";
-  protected statusServico: string = "";
+  protected tipoServico: TipoServico = "";
+  protected statusServico: StatusServico = "";
   protected valor: number = 0;
   protected marca: string = "";
   protected modelo: string = "";
@@ -40,8 +40,8 @@ export class NovoServicoForm {
   protected CpfCliente: string = "";
   protected telefoneCliente: string = "";
   protected enderecoCliente: string = "";
-  protected isLiga: boolean = false;
-  protected isCarrega: boolean = false;
+  protected isLiga: boolean = true;
+  protected isCarrega: boolean = true;
   protected acessorios: string = "";
   protected defeitoRelatado: string = "";
   protected observacoesFisicas: string = "";
@@ -59,6 +59,34 @@ export class NovoServicoForm {
 
 
   protected salvar() {
+
+    console.log(this.isLiga);
+    console.log(this.isCarrega);
+
+    if(this.tipoServico == null || this.tipoServico == undefined || this.tipoServico == "") {
+      alert("Falta de Identifdicação do tipo de servico!");
+      return;
+    }
+    if(this.marca == ""){
+      alert("Preencha a marca do telefone");
+      return;
+    }
+
+    if(this.modelo == ""){
+      alert("Preencha o modelo do telefone");
+      return;
+    }
+
+    if(this.nomeCliente == ""){
+      alert("Nome do cliente é obrigatório");
+      return;
+    }
+
+    if(this.telefoneCliente == "" || this.telefoneCliente == "Sem telefone"){
+      this.telefoneCliente = "Sem telefone";
+    }
+
+
 
     const proximoId =
       this.listaOrdemServico.reduce((maior, item) => Math.max(maior, item.id ?? 0), 0) + 1;

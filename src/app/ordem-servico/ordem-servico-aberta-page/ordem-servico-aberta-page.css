@@ -16,3 +16,7 @@ p{
 span{
   font-weight: bold;
 }
+
+.atualizarStatus{
+  z-index: 700;
+}

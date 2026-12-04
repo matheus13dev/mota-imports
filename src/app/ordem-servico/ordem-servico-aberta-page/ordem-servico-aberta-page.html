@@ -13,10 +13,11 @@
     }
 
     @if(isStatus){
-      <form>
+      <form class="atualizarStatus">
         <mat-form-field appearance="fill">
           <mat-label>NOVO Status do Serviço</mat-label>
           <mat-select [(ngModel)]="novoStatus" name="statusServico">
+            <mat-option value="AGUARDANDO_APROVAÇÃO">AGUARDANDO_APROVAÇÃO</mat-option>
             <mat-option value="AGUARDANDO_PECA">AGUARDANDO_PECA</mat-option>
             <mat-option value="EM_ANALISE">EM_ANALISE</mat-option>
             <mat-option value="EM_REPARO">EM_REPARO</mat-option>

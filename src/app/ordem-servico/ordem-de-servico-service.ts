@@ -1,15 +1,15 @@
-import {inject, Injectable, Service} from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {tap} from 'rxjs';
 
 export interface OrdemServico {
-  id?: number;
-  codigoOS?: string;
-  tipo: string;
-  status?: string;
-  dataEntrada?: string;
+  id: number;
+  codigoOS: string;
+  tipo: TipoServico;
+  status: StatusServico;
+  dataEntrada: string;
   dataSaida?: string;
-  valor?: number;
+  valor: number;
   dadosAparelho: DadosAparelho;
   dadosClientes: DadosCliente;
   laudoCheck: LaudoCheck;
@@ -38,18 +38,37 @@ export interface LaudoCheck {
   parecerTecnico: string;
 }
 
-export type TipoServico= "MANUTENCAO" | "COMPRA" | "VENDA" | "";
 
 export type StatusServico =
+  | 'AGUARDANDO_APROVAÇÃO'
   | 'AGUARDANDO_PECA'
   | 'EM_ANALISE'
   | 'EM_REPARO'
   | 'CONCLUIDO'
   | 'RETIRADO_SEM_REPARO'
   | 'RETIRADO_COM_REPARO'
+  | 'COMPRA'
+  | 'VENDA'
   | '';
 
-export const StatusConcluido: "CONCLUIDO" | 'RETIRADO_SEM_REPARO'| 'RETIRADO_COM_REPARO' = "CONCLUIDO";
+
+export type TipoServico =
+  | "MANUTENCAO"
+  | "COMPRA"
+  | "VENDA"
+  | "";
+
+export interface Financeiro {
+  dataSaida?: string;
+  valor?: number;
+  statusServico?: StatusServico;
+  tipoMovimento?: TipoMovimento;
+}
+
+export type TipoMovimento =
+  | "ENTRADA"
+  | "SAÍDA"
+  | "";
 
 @Injectable({
   providedIn: 'root'
@@ -83,6 +102,9 @@ export class OrdemDeServicoService {
   listarServicosPendentes(){
     return this.listaOrdemServico.filter(item=> item.status !== "CONCLUIDO" && item.status !== "RETIRADO_SEM_REPARO" && item.status !== "RETIRADO_COM_REPARO");
   }
+
+
+
 
   novoRegistro(novoItem:OrdemServico){
     this.listaOrdemServico.push(novoItem);
