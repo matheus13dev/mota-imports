@@ -17,12 +17,16 @@ import {Router} from '@angular/router';
 export class ListaPendentesComponent {
 
   @Input() listaOS:OrdemServico[] = [];
-
+  @Input() paginaOrigin!: string;
 
   private route = inject(Router)
+
   protected abrirDetalhes(id:number|undefined) {
     if(id){
-      this.route.navigate(["/acesso/aberto",id])
+      console.log(this.paginaOrigin)
+      this.route.navigate(["/acesso/aberto",id],{
+        queryParams:{origem: this.paginaOrigin}
+      })
     }
   }
 }

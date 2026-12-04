@@ -16,11 +16,14 @@ import {SearchBarComponent} from '../components/search-bar-component/search-bar-
 })
 export class ServicosPendentesPage {
 
+  protected rotaPagina: string= "/ordens-de-servico-pendentes";
+
   protected tipoServico:TipoServico = "";
   private listaPendente:OrdemServico[] = []
   private service = inject(OrdemDeServicoService);
 
   protected textoPesquisar: string = "";
+
 
   ngOnInit() {
     this.service.iniciar();

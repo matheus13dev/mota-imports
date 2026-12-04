@@ -15,6 +15,8 @@ import {SearchBarComponent} from '../components/search-bar-component/search-bar-
   templateUrl: './servicos-concluidos-page.html',
 })
 export class ServicosConcluidosPage {
+
+  protected rotaPagina: string= "/ordens-de-servico-concluidos";
   protected tipoServico:TipoServico = "";
   private listaConcluidos: OrdemServico[] = [];
 

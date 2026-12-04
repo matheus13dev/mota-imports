@@ -26,7 +26,7 @@ export class OrdemServicoAbertaPage {
 
   private route: ActivatedRoute = inject(ActivatedRoute);
   private router: Router = inject(Router);
-  private origem:string = "/acesso";
+  private rotaVoltar:string = "/acesso";
   private service: OrdemDeServicoService = inject(OrdemDeServicoService);
 
   @Input() ordemServico?: OrdemServico;
@@ -35,10 +35,9 @@ export class OrdemServicoAbertaPage {
 
 
   constructor() {
-    const nav = this.router.getCurrentNavigation();
-    const stateOrigem = nav?.extras?.state?.['origem'] ?? history.state?.origem;
-    if (stateOrigem) {
-      this.origem = stateOrigem;
+    const paginaOrigemParam = this.route.snapshot.queryParamMap.get("origem");
+    if (paginaOrigemParam) {
+      this.rotaVoltar = paginaOrigemParam;
     }
   }
   ngOnInit() {
@@ -71,7 +70,7 @@ export class OrdemServicoAbertaPage {
   }
 
   protected voltar() {
-    this.router.navigate([this.origem]);
+    this.router.navigate(["/acesso/" + this.rotaVoltar]);
   }
 
   protected imprimir() {
