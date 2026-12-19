@@ -32,6 +32,7 @@ export class OrdemServicoAbertaPage {
   @Input() ordemServico?: OrdemServico;
   novoStatus?:StatusServico;
   protected isStatus: boolean = false;
+  protected vias = ['Via do Cliente', 'Via da Loja'];
 
 
   constructor() {

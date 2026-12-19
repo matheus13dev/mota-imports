@@ -88,4 +88,64 @@ button{
 mat-form-field{
   width: 100%;
   max-width: 400px;
+
+}
+
+
+
+
+
+
+
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  /* Esconde barra superior, menu lateral e containers do Material na impressão */
+  mat-toolbar,
+  mat-sidenav,
+  mat-drawer,
+  header,
+  nav,
+  .tela-detalhes,
+  .btns,
+  .no-print {
+    display: none !important;
+  }
+
+  mat-sidenav-container,
+  mat-sidenav-content,
+  .mat-drawer-container,
+  .mat-drawer-content {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .area-impressao {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column;
+    width: 210mm !important;
+    min-height: 297mm;
+    visibility: visible !important;
+    background: #fff !important;
+  }
 }

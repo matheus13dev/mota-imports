@@ -1,6 +1,6 @@
 
 
-<section class="page-container">
+<section class="page-container tela-detalhes">
 
   <p class="title-page">Ordem de Serviço</p>
 
@@ -76,4 +76,95 @@
 
 
 
+</section>
+
+<section class="area-impressao">
+  @for (via of vias; track via; let i = $index) {
+    <article class="via">
+      <div class="grid-principal">
+        <div class="bloco bloco-servico">
+          <h2>Ordem de Serviço</h2>
+          <p><strong>Tipo:</strong> {{ ordemServico?.tipo }}</p>
+          <p><strong>Status:</strong> {{ ordemServico?.status }}</p>
+          <p><strong>Entrada:</strong> {{ ordemServico?.dataEntrada }}</p>
+          @if (ordemServico?.dataSaida) {
+            <p><strong>Saída:</strong> {{ ordemServico?.dataSaida }}</p>
+          }
+          <p><strong>Valor:</strong> R$ {{ ordemServico?.valor }}</p>
+        </div>
+
+        <div class="bloco bloco-cliente">
+          <h2>Dados do Cliente</h2>
+          <p><strong>Nome:</strong> {{ ordemServico?.dadosClientes?.nome }}</p>
+          <p><strong>CPF:</strong> {{ ordemServico?.dadosClientes?.cpf }}</p>
+          <p><strong>Telefone:</strong> {{ ordemServico?.dadosClientes?.telefone }}</p>
+          <p><strong>Endereço:</strong> {{ ordemServico?.dadosClientes?.endereco }}</p>
+        </div>
+
+        <div class="bloco bloco-laudo">
+          <h2>Laudo Técnico/ Dispositivo</h2>
+          <p>Dispositivo: {{ordemServico?.dadosAparelho?.marca}} - {{ordemServico?.dadosAparelho?.modelo}}</p>
+          <p>cor: {{ordemServico?.dadosAparelho?.cor}} - </p>
+          <p>
+            <strong>Liga?:</strong> {{ traduzirBoolean(ordemServico?.laudoCheck?.liga) }} |
+            <strong>Carrega?:</strong> {{ traduzirBoolean(ordemServico?.laudoCheck?.carrega) }} |
+            <strong>Acessórios:</strong> {{ ordemServico?.laudoCheck?.acessorios || '-' }}
+          </p>
+          <p><strong>Defeito relatado:</strong> {{ ordemServico?.laudoCheck?.defeitoRelatado || '-' }}</p>
+          <p><strong>Observações:</strong> {{ ordemServico?.laudoCheck?.observacoesFisicas || '-' }}</p>
+          <p><strong>Parecer técnico:</strong> {{ ordemServico?.laudoCheck?.parecerTecnico || '-' }}</p>
+        </div>
+
+        <div class=" bloco bloco-senha">
+          <h2>Senha de Bloqueio</h2>
+
+          <div class="senhas">
+            <div class="senha-padrao">
+              <div class="senha-linha">
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+                <div class="ponto"></div>
+              </div>
+            </div>
+
+            <p class="senha-pin">_</p>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="termos">
+
+        <ul>
+          <li>A empresa prestará ao cliente serviços de assistência técnica para aparelhos eletrônicos, incluindo diagnóstico, reparo e manutenção do aparelho, de acordo com as solicitações do cliente.</li>
+          <li>A empresa se compromete a prestar os serviços de assistência técnica de forma ágil (conforme demanda) e eficiente, utilizando materiais e peças de qualidade.</li>
+          <li>Após dada a confirmação de que o aparelho está pronto para retirada, o cliente tem o prazo de 1 semana (7 dias corridos) para retirada do aparelho em questão (salvo aviso prévio de retirada); após o prazo, a empresa não se responsabilizará por eventuais danos ou defeitos adicionais do equipamento. Após 3 meses, o equipamento estará caracterizado na situação de abandono e poderá ser descartado para liberar espaço.</li>
+          <li>A empresa não se responsabiliza por problemas que não estão relacionados com o serviço prestado. Qualquer dúvida deverá ser sanada via WhatsApp ou balcão.</li>
+          <li>Este contrato terá início na data da sua assinatura e vigorará pelo tempo da garantia, podendo ser renovado mediante acordo escrito entre as partes. Após o período de vigor, a loja não se responsabiliza por qualquer outro problema apresentado.</li>
+          <li>Este contrato terá início na data da sua assinatura e vigorará pelo tempo da garantia, podendo ser renovado mediante acordo escrito entre as partes. Após o período de vigor, a loja não se responsabiliza por qualquer outro problema apresentado.</li>
+          <li>Será cobrada uma taxa de orçamento para aparelhos classificados como "grande" (TVs, algumas caixas de som etc., mesmo sem reparo) e para desistências de serviços concluídos de todos os equipamentos, inclusive celulares; a taxa de orçamento será de R$ 60,00 para orçamento de equipamentos "grande" e R$ 80,00 para desistência de serviços concluídos, podendo ser isentada em caso de descarte ou circunstâncias especiais extraordinárias.</li>
+        </ul>
+
+
+
+
+      </div>
+
+      <footer class="assinaturas">
+        <span>Assinatura do Cliente</span>
+        <span>Assinatura da Loja</span>
+      </footer>
+    </article>
+
+    @if (i === 0) {
+      <div class="linha-corte">✂ Corte aqui</div>
+    }
+  }
 </section>
